@@ -142,9 +142,11 @@ function saveLocalHistory(report: Report) {
 export function ScanExperience({
   demoOptions,
   initialTarget,
+  checkCount,
 }: {
   demoOptions: DemoOption[];
   initialTarget?: string;
+  checkCount: number;
 }) {
   const [input, setInput] = useState(initialTarget ?? '');
   const [phase, setPhase] = useState<Phase>('idle');
@@ -272,6 +274,7 @@ export function ScanExperience({
         input={input}
         setInput={setInput}
         phase={phase}
+        checkCount={checkCount}
         onSubmit={onSubmit}
         onScanDemo={() => void runScan(demoOptions[0]?.target ?? '', true)}
       />
@@ -359,12 +362,14 @@ function ScanForm({
   input,
   setInput,
   phase,
+  checkCount,
   onSubmit,
   onScanDemo,
 }: {
   input: string;
   setInput: (v: string) => void;
   phase: Phase;
+  checkCount: number;
   onSubmit: (e: React.FormEvent) => void;
   onScanDemo: () => void;
 }) {
@@ -403,8 +408,8 @@ function ScanForm({
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-mist-400">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal-500" /> {pluralize(46, 'check')} run
-          against live data
+          <span className="h-1.5 w-1.5 rounded-full bg-signal-500" />{' '}
+          {pluralize(checkCount, 'check')} run against live data
         </span>
         <span className="hidden items-center gap-1.5 sm:inline-flex">
           <Clock className="h-3.5 w-3.5" /> results in a few seconds

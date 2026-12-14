@@ -22,7 +22,7 @@ const GROUP_ORDER: (keyof typeof CATEGORY_META)[] = [
   'commerce',
 ];
 
-export function CheckCatalog({ items }: { items: CatalogItem[] }) {
+export function CheckCatalog({ items, checkCount }: { items: CatalogItem[]; checkCount: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
 
@@ -35,7 +35,7 @@ export function CheckCatalog({ items }: { items: CatalogItem[] }) {
               The check catalog
             </p>
             <h2 className="text-balance mt-3 text-3xl font-semibold tracking-tight text-mist-100 sm:text-4xl">
-              Every check has a job. Here is all {items.length} of them.
+              Every check has a job. Here is all {checkCount} of them.
             </h2>
           </div>
           <div className="flex items-center gap-3 text-xs text-mist-400">
@@ -63,7 +63,7 @@ export function CheckCatalog({ items }: { items: CatalogItem[] }) {
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-mist-100">{meta.label}</h3>
-                  <span className="font-mono text-[11px] text-mist-400">{list.length}</span>
+                  <span className="font-mono text-[11px] text-mist-400">{list.length} checks</span>
                 </div>
                 <p className="mt-1 text-xs text-mist-400">{meta.blurb}</p>
                 <ul className="mt-4 space-y-2.5">

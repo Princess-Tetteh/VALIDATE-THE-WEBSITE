@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ScanPageClient } from '@/components/ScanPageClient';
 import { DEMO_TARGETS } from '@/lib/engine/demo';
+import { allChecks } from '@/lib/engine/checks';
 
 export const metadata: Metadata = {
   title: 'Scan a website',
@@ -23,6 +24,7 @@ export default async function ScanPage({
     label: d.label,
     description: d.description,
   }));
+  const checkCount = allChecks().length;
 
   return (
     <div className="relative min-h-screen">
@@ -33,10 +35,15 @@ export default async function ScanPage({
             Scan a website
           </h1>
           <p className="mt-3 text-mist-300">
-            One address. 46 live checks. A verdict you can read and evidence you can inspect.
+            One address. {checkCount} live checks. A verdict you can read and evidence you can
+            inspect.
           </p>
         </div>
-        <ScanPageClient demoOptions={demoOptions} initialTarget={initialTarget} />
+        <ScanPageClient
+          demoOptions={demoOptions}
+          initialTarget={initialTarget}
+          checkCount={checkCount}
+        />
       </main>
       <SiteFooter />
     </div>

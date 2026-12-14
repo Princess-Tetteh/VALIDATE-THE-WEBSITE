@@ -6,7 +6,7 @@ import { Braces, Globe2, KeyRound, Layers, ShieldCheck, Trophy } from 'lucide-re
 import { CATEGORY_META } from '@/lib/format/display';
 import type { Category } from '@/lib/types';
 
-const STEPS = [
+const steps = (checkCount: number) => [
   {
     n: '01',
     title: 'Collect the facts',
@@ -14,7 +14,7 @@ const STEPS = [
   },
   {
     n: '02',
-    title: 'Run 46 checks in six categories',
+    title: `Run ${checkCount} checks in six categories`,
     body: 'Each check is an isolated module that emits weighted signals with the raw evidence attached — no hidden scoring, no black box.',
   },
   {
@@ -52,7 +52,8 @@ const GRADES = [
   },
 ];
 
-export function HowItWorks() {
+export function HowItWorks({ checkCount }: { checkCount: number }) {
+  const STEPS = steps(checkCount);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
 

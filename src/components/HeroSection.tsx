@@ -20,7 +20,13 @@ const fadeUp = {
   }),
 };
 
-export function HeroSection({ demoOptions }: { demoOptions: DemoOption[] }) {
+export function HeroSection({
+  demoOptions,
+  checkCount,
+}: {
+  demoOptions: DemoOption[];
+  checkCount: number;
+}) {
   return (
     <section className="relative overflow-hidden pb-14 pt-14 sm:pt-20">
       <div className="bg-grid pointer-events-none absolute inset-0 -z-10" />
@@ -31,7 +37,7 @@ export function HeroSection({ demoOptions }: { demoOptions: DemoOption[] }) {
           <motion.div variants={fadeUp} custom={0}>
             <span className="inline-flex items-center gap-2 rounded-full border border-signal-500/25 bg-signal-500/10 px-3 py-1 text-xs font-medium text-signal-400">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal-500" />
-              Open source · MIT · 46 live checks
+              Open source · MIT · {checkCount} live checks
             </span>
           </motion.div>
 
@@ -58,7 +64,7 @@ export function HeroSection({ demoOptions }: { demoOptions: DemoOption[] }) {
         </motion.div>
 
         <motion.div variants={fadeUp} custom={3} initial="hidden" animate="show" className="mt-9">
-          <ScanExperience demoOptions={demoOptions} />
+          <ScanExperience demoOptions={demoOptions} checkCount={checkCount} />
         </motion.div>
 
         <motion.div

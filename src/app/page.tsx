@@ -13,7 +13,8 @@ import { DEMO_TARGETS } from '@/lib/engine/demo';
 export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
-  const checks: CatalogItem[] = allChecks().map((c) => {
+  const all = allChecks();
+  const checks: CatalogItem[] = all.map((c) => {
     const provider = INTEL_PROVIDERS.find((p) => `reputation.${p.id}` === c.id);
     return {
       id: c.id,
@@ -44,10 +45,10 @@ export default function HomePage() {
     <div className="relative min-h-screen">
       <SiteHeader />
       <main>
-        <HeroSection demoOptions={demoOptions} />
+        <HeroSection demoOptions={demoOptions} checkCount={all.length} />
         <Ticker />
-        <HowItWorks />
-        <CheckCatalog items={checks} />
+        <HowItWorks checkCount={all.length} />
+        <CheckCatalog items={checks} checkCount={all.length} />
         <Providers providers={providers} />
         <ApiTeaser />
       </main>

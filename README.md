@@ -4,10 +4,10 @@
 
 **Know if a website is a scam — before you trust it.**
 
-Paste any URL. Verdikt runs 46 live checks across TLS, domain age, DNS blocklists, phishing feeds,
-page copy, forms, payments and hosting, then explains what it found — and what it could not verify.
+Paste any URL. Verdikt runs 31 checks across TLS, domain age, DNS blocklists, phishing feeds,
+page copy, forms, payments and hosting — emitting 60+ weighted signals — then explains what it found and what it could not verify.
 
-Open source · MIT · Next.js 16 · zero keys required to start
+Open source · MIT · Next.js 16 · 31 checks · 60+ signals · zero keys required to start
 
 [Quick start](#quick-start) · [API](#api) · [How scoring works](#how-scoring-works) · [API keys](#api-keys) · [Self-host](#self-host)
 
