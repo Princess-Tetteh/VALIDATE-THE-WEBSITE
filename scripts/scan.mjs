@@ -2,9 +2,9 @@
 /**
  * Verdikt CLI — scan any website from your terminal.
  *
- *   npx tsx scripts/scan.ts example.com
- *   npx tsx scripts/scan.ts https://shop.example.com --json
- *   npx tsx scripts/scan.ts example.com --quiet   # one-line verdict
+ *   npx tsx scripts/scan.mjs example.com
+ *   npx tsx scripts/scan.mjs https://shop.example.com --json
+ *   npx tsx scripts/scan.mjs example.com --quiet   # one-line verdict
  *
  * Requires the source checkout (imports the engine directly). For a hosted
  * deployment, call the HTTP API instead:
@@ -23,7 +23,7 @@ if (!target || flags.has('--help') || flags.has('-h')) {
       '  verdikt — know if a website is a scam before you trust it',
       '',
       '  Usage:',
-      '    npx tsx scripts/scan.ts <url> [--json] [--quiet] [--all]',
+      '    npx tsx scripts/scan.mjs <url> [--json] [--quiet] [--all]',
       '',
       '  Options:',
       '    --json    print the full JSON report',

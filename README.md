@@ -59,11 +59,11 @@ Quality gate (all four must pass):
 npm run check    # lint + typecheck + tests
 ```
 
-CLI scan from the checkout:
+CLI scan from the checkout (uses the engine directly via tsx — path aliases included):
 
 ```bash
-npx tsx scripts/scan.mjs example.com
-npx tsx scripts/scan.mjs example.com --json
+npx tsx --tsconfig tsconfig.json scripts/scan.mjs example.com
+npx tsx --tsconfig tsconfig.json scripts/scan.mjs example.com --json
 ```
 
 ## API
